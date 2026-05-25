@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>💰 Daily Expense Tracker</h1>
+
+    <div class="card">
+        <h2>Add Expense</h2>
+
+        <form action="/add" method="POST">
+            <input type="text" name="title" placeholder="Expense Title" required>
+            <input type="number" step="0.01" name="amount" placeholder="Amount" required>
+
+            <select name="category">
+                <option>Food</option>
+                <option>Travel</option>
+                <option>Shopping</option>
+                <option>Bills</option>
+                <option>Entertainment</option>
+            </select>
+
+            <input type="date" name="date" required>
+
+            <button type="submit">Add Expense</button>
+        </form>
+    </div>
+
+    <div class="summary">
+        <h2>Total Spending: ₹{{ total }}</h2>
+    </div>
+
+    <div class="expense-list">
+        <h2>Recent Expenses</h2>
+
+        {% for expense in expenses %}
+        <div class="expense-item">
+            <div>
+                <strong>{{ expense[1] }}</strong><br>
+                {{ expense[3] }} | {{ expense[4] }}
+            </div>
+
+            <div>
+                ₹{{ expense[2] }}
+                <a href="/delete/{{ expense[0] }}">❌</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>
